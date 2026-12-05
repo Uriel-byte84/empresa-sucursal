@@ -1,0 +1,53 @@
+<mxfile host="Electron">
+  <diagram name="Página-1" id="QrebT5NV3o389_IwGuXH">
+    <mxGraphModel dx="1033" dy="696" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sucursal-box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;b&gt;Sucursal&lt;/b&gt;&lt;hr&gt;- nombreSucursal : string&lt;br&gt;- direccion : string&lt;br&gt;- capacidad : int&lt;br&gt;- cantidad : int&lt;br&gt;- empleados : Empleado**&lt;hr&gt;+ Sucursal(string, string, int)&lt;br&gt;+ ~Sucursal()&lt;br&gt;+ agregarEmpleado(Empleado*) : bool&lt;br&gt;+ listarEmpleados() : void&lt;br&gt;+ ejecutarActividades() : void&lt;br&gt;+ enviarNotificacionGeneral(string) : void" vertex="1">
+          <mxGeometry height="215" width="280" x="260" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="emp-box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;i&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;Empleado&lt;/b&gt;&lt;hr&gt;# nombre : string&lt;br&gt;# dni : string&lt;br&gt;# area : string&lt;br&gt;# salario : double&lt;hr&gt;+ Empleado(string, string, string, double)&lt;br&gt;+ virtual ~Empleado()&lt;br&gt;+ virtual getCategoria() = 0&lt;br&gt;+ virtual trabajar() = 0&lt;br&gt;+ virtual recibirNotificacion(string) = 0&lt;br&gt;+ virtual mostrarDatos() : void" vertex="1">
+          <mxGeometry height="230" width="280" x="260" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="gerente-box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Gerente&lt;/b&gt; &lt;i&gt;(Nivel 1 - Empresa)&lt;/i&gt;&lt;hr&gt;+ Gerente(...)&lt;br&gt;+ getCategoria() : string&lt;br&gt;+ trabajar() : void&lt;br&gt;+ recibirNotificacion(string) : void&lt;hr&gt;&lt;i&gt;Recibe notif. de la empresa&lt;/i&gt;" vertex="1">
+          <mxGeometry height="150" width="230" x="55" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="encargado-box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Encargado&lt;/b&gt; &lt;i&gt;(Nivel 2 - Gerente)&lt;/i&gt;&lt;hr&gt;+ Encargado(...)&lt;br&gt;+ getCategoria() : string&lt;br&gt;+ trabajar() : void&lt;br&gt;+ recibirNotificacion(string) : void&lt;hr&gt;&lt;i&gt;Recibe notif. del gerente&lt;/i&gt;" vertex="1">
+          <mxGeometry height="150" width="230" x="300" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="vendedor-box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Vendedor&lt;/b&gt; &lt;i&gt;(Nivel 3 - Encargado)&lt;/i&gt;&lt;hr&gt;+ Vendedor(...)&lt;br&gt;+ getCategoria() : string&lt;br&gt;+ trabajar() : void&lt;br&gt;+ recibirNotificacion(string) : void&lt;hr&gt;&lt;i&gt;Recibe notif. del encargado&lt;/i&gt;" vertex="1">
+          <mxGeometry height="150" width="230" x="545" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-agreg" edge="1" parent="1" source="sucursal-box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=0;startSize=12;endArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="emp-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-1" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" value="1" vertex="1">
+          <mxGeometry height="25" width="30" x="405" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-n" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" value="0..*" vertex="1">
+          <mxGeometry height="25" width="40" x="405" y="274" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-gerente" edge="1" parent="1" source="gerente-box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;" target="emp-box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="565" />
+              <mxPoint x="316" y="565" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-encargado" edge="1" parent="1" source="encargado-box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="emp-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-vendedor" edge="1" parent="1" source="vendedor-box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;" target="emp-box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="660" y="565" />
+              <mxPoint x="484" y="565" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
