@@ -1,20 +1,19 @@
-﻿#include <iostream>
-#include "../include/Gerente.h"
+﻿#include "../include/Gerente.h"
+#include <iostream>
 
 namespace EmpresaApp {
-    Gerente::Gerente(std::string nombre, std::string dni, std::string area, double salario)
-        : Empleado(nombre, dni, area, salario) {}
 
-    std::string Gerente::getCategoria() {
-        return "Gerente";
-    }
+Gerente::Gerente(std::string nombre, std::string dni, std::string area, double salario)
+    : Empleado(nombre, dni, area, salario) {}
 
-    void Gerente::trabajar() {
-        std::cout << "-> [Gerente " << nombre << " - Area " << area
-                  << "] Planificando objetivos estrategicos, aprobando presupuestos y dirigiendo la sucursal.\n";
-    }
+std::string Gerente::getCategoria() const { return "Gerente"; }
 
-    void Gerente::recibirNotificacion(std::string mensaje) {
-        std::cout << "   [Notificacion para Gerente " << nombre << "]: " << mensaje << "\n";
-    }
+void Gerente::trabajar() const {
+    std::cout << "Gerente " << nombre << " supervisa el area de " << area << ".\n";
 }
+
+void Gerente::recibirNotificacion(const std::string& mensaje) const {
+    std::cout << "[Notificacion a Gerente " << nombre << "]: " << mensaje << "\n";
+}
+
+} // namespace EmpresaApp

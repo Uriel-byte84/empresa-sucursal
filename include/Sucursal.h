@@ -12,12 +12,15 @@ namespace EmpresaApp {
         Empleado** empleados;
 
     public:
-        Sucursal(std::string nombreSucursal, std::string direccion, int capacidad);
+        Sucursal(std::string nombreSucursal, std::string direccion,
+                 Empleado** empleadosIniciales = nullptr, int cantidadInicial = 0, int capacidadExtra = 20);
         ~Sucursal();
 
         bool agregarEmpleado(Empleado* emp);
-        void listarEmpleados();
-        void ejecutarActividades();
-        void enviarNotificacionGeneral(std::string mensaje);
+        bool eliminarEmpleadoPorDni(const std::string& dni);
+        Empleado* buscarEmpleadoPorDni(const std::string& dni) const;
+        void listarEmpleados() const;
+        void ejecutarActividades() const;
+        void enviarNotificacionGeneral(const std::string& mensaje) const;
     };
 }

@@ -1,20 +1,19 @@
-﻿#include <iostream>
-#include "../include/Encargado.h"
+﻿#include "../include/Encargado.h"
+#include <iostream>
 
 namespace EmpresaApp {
-    Encargado::Encargado(std::string nombre, std::string dni, std::string area, double salario)
-        : Empleado(nombre, dni, area, salario) {}
 
-    std::string Encargado::getCategoria() {
-        return "Encargado";
-    }
+Encargado::Encargado(std::string nombre, std::string dni, std::string area, double salario)
+    : Empleado(nombre, dni, area, salario) {}
 
-    void Encargado::trabajar() {
-        std::cout << "-> [Encargado " << nombre << " - Area " << area
-                  << "] Supervisando turnos del personal, controlando stock y coordinando operaciones diarias.\n";
-    }
+std::string Encargado::getCategoria() const { return "Encargado"; }
 
-    void Encargado::recibirNotificacion(std::string mensaje) {
-        std::cout << "   [Notificacion para Encargado " << nombre << "]: " << mensaje << "\n";
-    }
+void Encargado::trabajar() const {
+    std::cout << "Encargado " << nombre << " coordina las tareas operativas en " << area << ".\n";
 }
+
+void Encargado::recibirNotificacion(const std::string& mensaje) const {
+    std::cout << "[Notificacion a Encargado " << nombre << "]: " << mensaje << "\n";
+}
+
+} // namespace EmpresaApp

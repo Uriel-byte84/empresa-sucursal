@@ -13,9 +13,18 @@ namespace EmpresaApp {
         Empleado(std::string nombre, std::string dni, std::string area, double salario);
         virtual ~Empleado() = default;
 
-        virtual std::string getCategoria() = 0;
-        virtual void trabajar() = 0;
-        virtual void recibirNotificacion(std::string mensaje) = 0;
-        virtual void mostrarDatos();
+        std::string getNombre() const;
+        std::string getDni() const;
+        std::string getArea() const;
+        double getSalario() const;
+
+        void setNombre(const std::string& nuevoNombre);
+        void setArea(const std::string& nuevaArea);
+        void setSalario(double nuevoSalario);
+
+        virtual std::string getCategoria() const = 0;
+        virtual void trabajar() const = 0;
+        virtual void recibirNotificacion(const std::string& mensaje) const = 0;
+        virtual void mostrarDatos() const;
     };
 }
