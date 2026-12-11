@@ -1,19 +1,28 @@
-﻿# Sistema de Gestion de Personal - Empresa y Sucursal (C++ / POO)
+﻿# Empresa_Sucursal
 
-Proyecto en C++ aplicando Programacion Orientada a Objetos (POO) y gestion de memoria para administrar una sucursal y su plantel de empleados.
+Sistema de consola en C++ que modela una sucursal y la gestión de su personal aplicando Programación Orientada a Objetos (POO) y memoria dinámica.
 
-## Funcionalidades del menu
-- 1. Mostrar Empleados
-- 2. Agregar Empleado (instanciando Gerente, Encargado o Vendedor con new)
-- 3. Actualizar Empleado
-- 4. Eliminar Empleado
+## Estructura del proyecto
+- `incluir/` (`include`): archivos de cabecera de las clases (`Empleado`, `Gerente`, `Encargado`, `Vendedor`, `Sucursal`).
+- `src/`: implementación de las clases y `main.cpp`.
+- `bin/`: carpeta para archivos compilados / ejecutable.
+- `Empresa_Sucursal.drawio` y `Empresa_Sucursal2.drawio`: diagramas UML del diseño.
+- `compilar_y_correr.bat`: script para compilar y ejecutar el programa.
 
-## POO, agregacion y memoria
-- Clase abstracta Empleado con metodos virtuales puros (= 0) y destructor virtual; no se instancia directamente.
-- Herencia y polimorfismo en Gerente, Encargado y Vendedor.
-- Agregacion: los empleados se crean fuera de Sucursal y se pasan por parametro; Sucursal libera su arreglo con delete[] y los objetos se liberan con delete.
-- Memoria automatica (stack) para variables/objetos locales y memoria dinamica (heap) para objetos y arreglos creados con new.
+## Conceptos aplicados
+- **Herencia:** `Gerente`, `Encargado` y `Vendedor` heredan de la clase base `Empleado`.
+- **Abstracción:** `Empleado` actúa como clase abstracta con métodos virtuales puros (`= 0`).
+- **Polimorfismo:** uso de punteros `Empleado*` y enlace dinámico para que cada rol ejecute su propia versión de los métodos (incluyendo notificaciones desde la sucursal).
+- **Encapsulamiento:** atributos protegidos/privados y acceso controlado mediante métodos públicos.
+- **Memoria dinámica y destructor virtual:** gestión con `new`, `delete` y `delete[]`, junto con `virtual ~Empleado()` para evitar fugas de memoria y liberar correctamente objetos derivados.
 
-## Diagramas y compilacion
-- Diagramas UML: Empresa_Sucursal.drawio y Empresa_Sucursal2.drawio.
-- Compilar y ejecutar con compilar_y_correr.bat o g++.
+## Menú principal
+1. Mostrar Empleados
+2. Agregar Empleado
+3. Actualizar Empleado
+4. Eliminar Empleado
+5. Enviar Notificacion General
+0. Salir
+
+## Compilación y ejecución
+Ejecutá `compilar_y_correr.bat` desde la carpeta del proyecto para compilar y correr la aplicación.
